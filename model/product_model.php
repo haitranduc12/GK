@@ -88,6 +88,24 @@ class ProductModel
     }
 
     /**
+     * Lấy sản phẩm theo ID danh mục.
+     */
+    public function getProductsByCategoryId($categoryId)
+    {
+        $conn = get_db_connection();
+        $sql = "SELECT sp.*, dm.ten_danh_muc 
+                FROM san_pham sp 
+                LEFT JOIN danh_muc dm ON sp.id_danh_muc = dm.id 
+                WHERE sp.id_danh_muc = ?
+                ORDER BY sp.ngay_tao DESC";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("i", $categoryId);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        return $result->fetch_all(MYSQLI_ASSOC);
+    }
+
+    /**
      * Thêm một sản phẩm mới.
      */
     public function createProduct($name, $description, $price, $categoryId, $imagePath)

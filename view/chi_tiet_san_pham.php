@@ -30,6 +30,11 @@ $uploadsBaseUrl = '/thuvien/';
         <div class="product-detail-info">
             <h1><?php echo htmlspecialchars($product['ten_san_pham']); ?></h1>
             <p class="detail-price"><?php echo number_format($product['gia'], 0, ',', '.'); ?> đ</p>
+            <p class="detail-status">
+                Trạng thái: <span class="status-badge <?php echo ($product['trang_thai'] ?? 1) ? 'status-available' : 'status-unavailable'; ?>">
+                    <?php echo ($product['trang_thai'] ?? 1) ? 'Sẵn có' : 'Đã mượn'; ?>
+                </span>
+            </p>
             <div class="description">
                 <h3>Mô tả sản phẩm</h3>
                 <p><?php echo nl2br(htmlspecialchars($product['mo_ta'])); ?></p>
@@ -38,7 +43,7 @@ $uploadsBaseUrl = '/thuvien/';
                 <form action="../controll/xu_ly_gio_hang.php" method="POST" style="display: flex; gap: 15px; width: 100%;">
                     <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                     <input type="number" name="quantity" value="1" min="1" class="quantity-input">
-                    <button type="submit" name="action" value="add" class="add-to-cart-btn-large">Thêm vào giỏ hàng</button>
+                    <button type="submit" name="action" value="add" class="add-to-cart-btn-large" <?php echo !($product['trang_thai'] ?? 1) ? 'disabled style="background-color: #ccc; cursor: not-allowed;"' : ''; ?>>Thêm vào giỏ hàng</button>
                 </form>
                 
             </div>

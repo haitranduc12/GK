@@ -37,6 +37,13 @@ if (isset($_SESSION['cart'])) {
             <nav class="main-nav">
                 <ul>
                     <li><a href="thu_vien_so_demo.php" class="nav-link">Trang Chủ</a></li>
+                    <li class="dropdown">
+                        <a href="the-loai.php" class="nav-link">Thể Loại <i class="fa fa-chevron-down" style="font-size: 0.8em;"></i></a>
+                        <ul class="dropdown-menu" id="category-dropdown-header">
+                            <li><a href="the-loai.php">Tất cả thể loại</a></li>
+                            <!-- Danh mục sẽ được tự động thêm vào đây nếu bạn dùng JS hoặc PHP để load -->
+                        </ul>
+                    </li>
                     <li><a href="gioi-thieu.php" class="nav-link">Giới Thiệu</a></li>
                     <li><a href="#" class="nav-link">Liên Hệ</a></li>
                 </ul>

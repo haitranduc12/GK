@@ -19,10 +19,27 @@ if (!empty($searchTerm)) {
 }
 ?>
 
-<main id="main-content" class="container">
+<main id="main-content" class="container is-loading">
     <section class="hero-section">
         <h1>Chào mừng đến với Thư Viện Số</h1>
         <p>Khám phá kho tàng tri thức và các sản phẩm tuyệt vời của chúng tôi.</p>
+    </section>
+
+    <!-- Skeleton Loading Placeholder -->
+    <section id="skeleton-container" class="product-grid-section">
+        <h2>Đang tải sản phẩm...</h2>
+        <div class="product-grid">
+            <?php for($i=0; $i<8; $i++): ?>
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton-content">
+                        <div class="skeleton skeleton-line" style="width: 80%; height: 20px;"></div>
+                        <div class="skeleton skeleton-line" style="width: 40%;"></div>
+                        <div class="skeleton skeleton-line" style="width: 100%; margin-top: 15px; height: 40px;"></div>
+                    </div>
+                </div>
+            <?php endfor; ?>
+        </div>
     </section>
 
     <section class="product-grid-section">
@@ -39,11 +56,14 @@ if (!empty($searchTerm)) {
                         <div class="product-info">
                             <h3 class="product-title"><?php echo htmlspecialchars($product['ten_san_pham']); ?></h3>
                             <p class="product-category"><?php echo htmlspecialchars($product['ten_danh_muc'] ?? 'Chưa phân loại'); ?></p>
+                            <span class="status-badge <?php echo ($product['trang_thai'] ?? 1) ? 'status-available' : 'status-unavailable'; ?>">
+                                <?php echo ($product['trang_thai'] ?? 1) ? '● Sẵn có' : '○ Đã mượn'; ?>
+                            </span>
                             <p class="product-price"><?php echo number_format($product['gia'], 0, ',', '.'); ?> đ</p>
                             <form action="../controll/xu_ly_gio_hang.php" method="POST">
                                 <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
                                 <input type="hidden" name="quantity" value="1">
-                                <button type="submit" name="action" value="add" class="add-to-cart-btn">Thêm vào giỏ</button>
+                                <button type="submit" name="action" value="add" class="add-to-cart-btn" <?php echo !($product['trang_thai'] ?? 1) ? 'disabled style="filter: grayscale(1); cursor: not-allowed;"' : ''; ?>>Thêm vào giỏ</button>
                             </form>
                         </div>
                     </div>
@@ -67,5 +87,14 @@ if (!empty($searchTerm)) {
     .add-to-cart-btn { display: block; width: 100%; padding: 10px; background-color: #3498db; color: white; text-align: center; border-radius: 4px; text-decoration: none; border: none; cursor: pointer; font-size: 1em; }
     .add-to-cart-btn:hover { background-color: #2980b9; }
 </style>
+
+<script>
+    // Loại bỏ class is-loading sau khi tài liệu đã sẵn sàng để ẩn skeleton và hiện nội dung thật
+    document.addEventListener('DOMContentLoaded', function() {
+        setTimeout(() => {
+            document.getElementById('main-content').classList.remove('is-loading');
+        }, 500); // Giả lập độ trễ 0.5s để hiệu ứng mượt mà
+    });
+</script>
 
 <?php include 'footer.php'; ?>
